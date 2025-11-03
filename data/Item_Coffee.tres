@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://1k8ivq7or4nn"]
+
+[ext_resource type="Script" uid="uid://ba8gmq227egta" path="res://data/Item.gd" id="1_6hyjh"]
+[ext_resource type="Texture2D" uid="uid://bvgwvf7n3o82t" path="res://Idle Tycoon Assets/Sprites/UI/Coffee.png" id="2_i4ydu"]
+
+[resource]
+script = ExtResource("1_6hyjh")
+id = "Coffee"
+type = 0
+sprite = ExtResource("2_i4ydu")
+cook_time = 1.0
+cook_time_reduce = 0.7
+upgrate_cost = 3.0
+upgrade_multi = 1.3
+profit = 4.0
+profit_multi = 1.2
+max_level = 75
+metadata/_custom_type_script = "uid://ba8gmq227egta"

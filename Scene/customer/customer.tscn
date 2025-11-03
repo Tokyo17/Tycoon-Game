@@ -1,0 +1,73 @@
+[gd_scene load_steps=7 format=3 uid="uid://0j6fg2t2xuqh"]
+
+[ext_resource type="PackedScene" uid="uid://tx6ym38cgiav" path="res://Scene/cashier/cashier.tscn" id="1_6qxay"]
+[ext_resource type="Script" uid="uid://byrrivg5xqwto" path="res://Scene/customer/customer.gd" id="2_gckcb"]
+[ext_resource type="Texture2D" uid="uid://0qv70cggtuia" path="res://Idle Tycoon Assets/Sprites/UI/circle.png" id="3_n8bgg"]
+[ext_resource type="FontFile" uid="uid://due6jbyye53ld" path="res://Idle Tycoon Assets/Fonts/font_score.ttf" id="4_eqvhx"]
+[ext_resource type="Texture2D" uid="uid://bmwcawjh1ptrg" path="res://Idle Tycoon Assets/Sprites/UI/Burger.png" id="5_n8bgg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_k0w30"]
+font = ExtResource("4_eqvhx")
+font_size = 35
+font_color = Color(0, 0, 0, 1)
+
+[node name="Customer" instance=ExtResource("1_6qxay")]
+script = ExtResource("2_gckcb")
+
+[node name="Body" parent="Visual" index="1"]
+unique_name_in_owner = true
+
+[node name="Face" parent="Visual" index="2"]
+unique_name_in_owner = true
+
+[node name="HandLeft" parent="Visual" index="3"]
+unique_name_in_owner = true
+
+[node name="HandRight" parent="Visual" index="4"]
+unique_name_in_owner = true
+
+[node name="ItemBox" type="Control" parent="." index="2"]
+visible = false
+z_index = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 3
+anchors_preset = 0
+offset_left = -145.0
+offset_top = -167.0
+offset_right = -45.0
+offset_bottom = -67.0
+
+[node name="TextureRect" type="TextureRect" parent="ItemBox" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_n8bgg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemLabel" type="Label" parent="ItemBox/TextureRect" index="0"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 57.0
+offset_top = 29.0
+offset_right = 97.0
+offset_bottom = 78.0
+text = "3"
+label_settings = SubResource("LabelSettings_k0w30")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ItemImage" type="TextureRect" parent="ItemBox/TextureRect" index="1"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 0
+offset_left = 6.0
+offset_top = 18.0
+offset_right = 66.0
+offset_bottom = 78.0
+texture = ExtResource("5_n8bgg")
+expand_mode = 1
+stretch_mode = 5

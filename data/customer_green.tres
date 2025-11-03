@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CustomerData" load_steps=5 format=3 uid="uid://b7pfyjc0ddbue"]
+
+[ext_resource type="Texture2D" uid="uid://ct1mj5q86efd1" path="res://Idle Tycoon Assets/Sprites/Characters/green_body_square.png" id="1_wjat3"]
+[ext_resource type="Script" uid="uid://ctow5qektnm8m" path="res://data/customer_data.gd" id="1_xpose"]
+[ext_resource type="Texture2D" uid="uid://q7v2yald6wch" path="res://Idle Tycoon Assets/Sprites/Characters/face_d.png" id="2_f17sv"]
+[ext_resource type="Texture2D" uid="uid://cw6c4jogigfg7" path="res://Idle Tycoon Assets/Sprites/Characters/green_hand_peace.png" id="3_q51cc"]
+
+[resource]
+script = ExtResource("1_xpose")
+body = ExtResource("1_wjat3")
+face = ExtResource("2_f17sv")
+hand = ExtResource("3_q51cc")
+metadata/_custom_type_script = "uid://ctow5qektnm8m"

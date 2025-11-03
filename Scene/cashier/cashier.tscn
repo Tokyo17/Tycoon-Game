@@ -1,0 +1,180 @@
+[gd_scene load_steps=11 format=3 uid="uid://tx6ym38cgiav"]
+
+[ext_resource type="Script" uid="uid://4rjqgx2f2gv1" path="res://Scene/cashier/cashier.gd" id="1_yh1xg"]
+[ext_resource type="Texture2D" uid="uid://cmjax5sphqqna" path="res://Idle Tycoon Assets/Sprites/shadow.png" id="2_41msh"]
+[ext_resource type="Texture2D" uid="uid://vukrm1i8u07n" path="res://Idle Tycoon Assets/Sprites/Characters/blue_body_square.png" id="3_pdp0u"]
+[ext_resource type="Texture2D" uid="uid://jf60677t635w" path="res://Idle Tycoon Assets/Sprites/Characters/face_a.png" id="4_psha1"]
+[ext_resource type="Texture2D" uid="uid://dbv28pyc0a6sq" path="res://Idle Tycoon Assets/Sprites/Characters/blue_hand_open.png" id="5_j12l7"]
+[ext_resource type="PackedScene" uid="uid://bs14xid5r05p2" path="res://Scene/ui/cook_bar.tscn" id="6_41msh"]
+
+[sub_resource type="Animation" id="Animation_5d60o"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/Face:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/HandLeft:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-60, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visual/HandRight:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(61, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visual:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_5maps"]
+resource_name = "idle"
+length = 0.8
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/Face:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -4)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/HandLeft:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-60, 0), Vector2(-60, 10)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visual/HandRight:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(61, 0), Vector2(61, 10)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visual:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_q7ris"]
+resource_name = "move"
+length = 0.6
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.1, 0.9), Vector2(0.9, 1.1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2dumc"]
+_data = {
+&"RESET": SubResource("Animation_5d60o"),
+&"idle": SubResource("Animation_5maps"),
+&"move": SubResource("Animation_q7ris")
+}
+
+[node name="Cashier" type="Node2D"]
+script = ExtResource("1_yh1xg")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Shadow" type="Sprite2D" parent="Visual"]
+modulate = Color(1, 1, 1, 0.435294)
+position = Vector2(0, 38)
+texture = ExtResource("2_41msh")
+
+[node name="Body" type="Sprite2D" parent="Visual"]
+texture = ExtResource("3_pdp0u")
+
+[node name="Face" type="Sprite2D" parent="Visual"]
+texture = ExtResource("4_psha1")
+
+[node name="HandLeft" type="Sprite2D" parent="Visual"]
+position = Vector2(-60, 0)
+rotation = -3.14159
+scale = Vector2(1, -1)
+texture = ExtResource("5_j12l7")
+
+[node name="HandRight" type="Sprite2D" parent="Visual"]
+position = Vector2(61, 0)
+texture = ExtResource("5_j12l7")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_2dumc")
+}
+autoplay = "idle"
+
+[node name="CookBar" parent="." instance=ExtResource("6_41msh")]
+visible = false
+offset_left = -39.0
+offset_top = -131.0
+offset_right = -39.0
+offset_bottom = -131.0
+scale = Vector2(0.6, 0.6)
+
+[connection signal="on_cook_completed" from="CookBar" to="." method="_on_cook_bar_on_cook_completed"]

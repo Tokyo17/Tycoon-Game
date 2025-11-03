@@ -1,0 +1,94 @@
+[gd_scene load_steps=16 format=3 uid="uid://b7sepay3niwlv"]
+
+[ext_resource type="Texture2D" uid="uid://b1dg02xfaaair" path="res://Idle Tycoon Assets/Sprites/Bakground.png" id="1_ps21q"]
+[ext_resource type="Texture2D" uid="uid://d2x6hoklcu7se" path="res://Idle Tycoon Assets/Sprites/Counter.png" id="2_be24c"]
+[ext_resource type="Texture2D" uid="uid://b8sa4qn1ft71r" path="res://Idle Tycoon Assets/Sprites/Counter_half.png" id="3_plk6b"]
+[ext_resource type="Texture2D" uid="uid://bvgwvf7n3o82t" path="res://Idle Tycoon Assets/Sprites/UI/Coffee.png" id="4_mo5dl"]
+[ext_resource type="Texture2D" uid="uid://bmwcawjh1ptrg" path="res://Idle Tycoon Assets/Sprites/UI/Burger.png" id="5_iuaup"]
+[ext_resource type="PackedScene" uid="uid://tx6ym38cgiav" path="res://Scene/cashier/cashier.tscn" id="6_plk6b"]
+[ext_resource type="Script" uid="uid://gvw5uabjsghq" path="res://Scene/manager/customer_manager.gd" id="7_mo5dl"]
+[ext_resource type="PackedScene" uid="uid://0j6fg2t2xuqh" path="res://Scene/customer/customer.tscn" id="8_iuaup"]
+[ext_resource type="Script" uid="uid://ctow5qektnm8m" path="res://data/customer_data.gd" id="8_r278n"]
+[ext_resource type="Resource" uid="uid://b7pfyjc0ddbue" path="res://data/customer_green.tres" id="9_a80y2"]
+[ext_resource type="Resource" uid="uid://caihbomcatcin" path="res://data/customer_purple.tres" id="10_g3tfc"]
+[ext_resource type="Resource" uid="uid://c7ijaskyrqsdr" path="res://data/customer_red.tres" id="11_nx5w2"]
+[ext_resource type="Resource" uid="uid://bg7j3fd4t6j1x" path="res://data/customer_yellow.tres" id="12_qtcg6"]
+[ext_resource type="Script" uid="uid://bxpmwc16ulhlb" path="res://Scene/manager/counter_manager.gd" id="14_g3tfc"]
+[ext_resource type="Script" uid="uid://bu5hguhlw6jb4" path="res://Scene/manager/cashier_manager.gd" id="14_nx5w2"]
+
+[node name="Game" type="Node2D"]
+
+[node name="BG" type="Sprite2D" parent="."]
+texture = ExtResource("1_ps21q")
+centered = false
+
+[node name="MainCounter" type="Sprite2D" parent="."]
+position = Vector2(537, 855)
+texture = ExtResource("2_be24c")
+
+[node name="CoffeeCounter" type="Sprite2D" parent="."]
+position = Vector2(417, 1382)
+scale = Vector2(0.8, 0.9)
+texture = ExtResource("3_plk6b")
+
+[node name="CoffeIcon" type="Sprite2D" parent="CoffeeCounter"]
+position = Vector2(-81.25, -48.8889)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("4_mo5dl")
+
+[node name="BurgerCounter" type="Sprite2D" parent="."]
+position = Vector2(657, 1382)
+scale = Vector2(0.8, 0.9)
+texture = ExtResource("3_plk6b")
+
+[node name="BurgerIcon" type="Sprite2D" parent="BurgerCounter"]
+position = Vector2(-77.5, -48.8889)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("5_iuaup")
+
+[node name="CustomerManager" type="Node" parent="." node_paths=PackedStringArray("spawn_positions")]
+unique_name_in_owner = true
+script = ExtResource("7_mo5dl")
+spawn_positions = [NodePath("TopSpawnPos"), NodePath("DownSpawnPos2")]
+customer_sprites = Array[ExtResource("8_r278n")]([ExtResource("9_a80y2"), ExtResource("10_g3tfc"), ExtResource("11_nx5w2"), ExtResource("12_qtcg6")])
+customer_scene = ExtResource("8_iuaup")
+
+[node name="SpawnTimer" type="Timer" parent="CustomerManager"]
+wait_time = 3.0
+autostart = true
+
+[node name="TopSpawnPos" type="Marker2D" parent="CustomerManager"]
+position = Vector2(-52, 206)
+
+[node name="DownSpawnPos2" type="Marker2D" parent="CustomerManager"]
+position = Vector2(-55, 637)
+
+[node name="CounterManager" type="Node" parent="." node_paths=PackedStringArray("counter_positions")]
+unique_name_in_owner = true
+script = ExtResource("14_g3tfc")
+counter_positions = [NodePath("pos_0"), NodePath("pos_1"), NodePath("pos_2"), NodePath("pos_3")]
+
+[node name="pos_0" type="Marker2D" parent="CounterManager"]
+position = Vector2(363, 729)
+
+[node name="pos_1" type="Marker2D" parent="CounterManager"]
+position = Vector2(481, 729)
+
+[node name="pos_2" type="Marker2D" parent="CounterManager"]
+position = Vector2(593, 729)
+
+[node name="pos_3" type="Marker2D" parent="CounterManager"]
+position = Vector2(708, 729)
+
+[node name="CashierManager" type="Node" parent="." node_paths=PackedStringArray("spawn_pos")]
+script = ExtResource("14_nx5w2")
+cashier_scene = ExtResource("6_plk6b")
+spawn_pos = NodePath("Marker2D")
+
+[node name="Marker2D" type="Marker2D" parent="CashierManager"]
+position = Vector2(529, 1115)
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(655, 1259)
+
+[connection signal="timeout" from="CustomerManager/SpawnTimer" to="CustomerManager" method="_on_spawn_timer_timeout"]

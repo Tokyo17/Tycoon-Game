@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dgf2hgbo62lj"]
+
+[ext_resource type="Script" uid="uid://ba8gmq227egta" path="res://data/Item.gd" id="1_vjyhh"]
+[ext_resource type="Texture2D" uid="uid://bmwcawjh1ptrg" path="res://Idle Tycoon Assets/Sprites/UI/Burger.png" id="2_72abt"]
+
+[resource]
+script = ExtResource("1_vjyhh")
+id = "Burger"
+type = 1
+sprite = ExtResource("2_72abt")
+cook_time = 1.0
+cook_time_reduce = 0.8
+upgrate_cost = 4.0
+upgrade_multi = 1.4
+profit = 4.0
+profit_multi = 1.2
+max_level = 75
+metadata/_custom_type_script = "uid://ba8gmq227egta"
